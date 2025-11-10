@@ -1,0 +1,62 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{60A27271-6D32-41FB-B6A8-363305C01DDB}|ImplementationRHI\\ImplementationRHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{60A27271-6D32-41FB-B6A8-363305C01DDB}|ImplementationRHI\\ImplementationRHI.vcxproj|solutionrelative:ImplementationRHI\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:19:0:{dcc4ea97-1c0c-482b-b205-e541c0df9728}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{dcc4ea97-1c0c-482b-b205-e541c0df9728}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp",
+              "RelativeDocumentMoniker": "ImplementationRHI\\main.cpp",
+              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp",
+              "RelativeToolTip": "ImplementationRHI\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-10T10:36:13.207Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\main.cpp",
+              "RelativeDocumentMoniker": "RHI\\main.cpp",
+              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\main.cpp",
+              "RelativeToolTip": "RHI\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-10T10:36:08.751Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

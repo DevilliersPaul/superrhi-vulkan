@@ -1,0 +1,3 @@
+C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/CMakeFiles/glfw-populate.dir
+C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/CMakeFiles/edit_cache.dir
+C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/CMakeFiles/rebuild_cache.dir

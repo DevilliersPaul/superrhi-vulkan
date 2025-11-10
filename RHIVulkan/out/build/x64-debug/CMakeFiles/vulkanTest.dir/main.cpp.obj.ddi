@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "CMakeFiles\\vulkanTest.dir\\main.cpp.obj",
+            "outputs": [
+                "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_animation_programming-clavicle\\TestVulkan\\out\\build\\x64-debug\\vc140.pdb",
+                "CMakeFiles\\vulkanTest.dir\\main.cpp.obj.ddi"
+            ],
+            "requires": []
+        }
+    ]
+}

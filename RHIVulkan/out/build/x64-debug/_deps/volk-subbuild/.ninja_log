@@ -1,0 +1,21 @@
+# ninja log v6
+3	52	7829102218740645	volk-populate-prefix/src/volk-populate-stamp/volk-populate-mkdir	ec57277f6025cf17
+849	892	7829102227142403	volk-populate-prefix/src/volk-populate-stamp/volk-populate-patch	b94dfe1ab292edf2
+934	977	7829102227997790	volk-populate-prefix/src/volk-populate-stamp/volk-populate-build	eb1776e580d0bd1a
+849	892	7829102227142403	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-patch	b94dfe1ab292edf2
+3	52	7829102218740645	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-mkdir	ec57277f6025cf17
+52	804	7829102226268819	volk-populate-prefix/src/volk-populate-stamp/volk-populate-download	506d7e2bedc54658
+805	848	7829102226718875	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-update	c1e489045df78257
+52	804	7829102226268819	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-download	506d7e2bedc54658
+805	848	7829102226718875	volk-populate-prefix/src/volk-populate-stamp/volk-populate-update	c1e489045df78257
+892	934	7829102227572419	volk-populate-prefix/src/volk-populate-stamp/volk-populate-configure	71bcab028b00a5fb
+892	934	7829102227572419	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-configure	71bcab028b00a5fb
+934	977	7829102227997790	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-build	eb1776e580d0bd1a
+977	1018	7829102228407801	volk-populate-prefix/src/volk-populate-stamp/volk-populate-install	b03be858b9b25662
+977	1018	7829102228407801	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-install	b03be858b9b25662
+1018	1060	7829102228837958	volk-populate-prefix/src/volk-populate-stamp/volk-populate-test	fb54f95173170fdd
+1018	1060	7829102228837958	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-test	fb54f95173170fdd
+1061	1119	7829102229418106	CMakeFiles/volk-populate-complete	65e05341f947ab91
+1061	1119	7829102229418106	volk-populate-prefix/src/volk-populate-stamp/volk-populate-done	65e05341f947ab91
+1061	1119	7829102229418106	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/CMakeFiles/volk-populate-complete	65e05341f947ab91
+1061	1119	7829102229418106	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-debug/_deps/volk-subbuild/volk-populate-prefix/src/volk-populate-stamp/volk-populate-done	65e05341f947ab91

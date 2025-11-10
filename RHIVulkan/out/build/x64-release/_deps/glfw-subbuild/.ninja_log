@@ -1,0 +1,21 @@
+# ninja log v6
+3	49	7836173252143521	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-mkdir	6cbc32bf91f554e6
+3	49	7836173252143521	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-mkdir	6cbc32bf91f554e6
+50	903	7836173260660955	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-download	f6586f8670ae96b2
+50	903	7836173260660955	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-download	f6586f8670ae96b2
+904	949	7836173261141837	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-update	85d2feefd9d410c6
+904	949	7836173261141837	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-update	85d2feefd9d410c6
+949	994	7836173261643420	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-patch	d92db7d9692939d2
+949	994	7836173261643420	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-patch	d92db7d9692939d2
+994	1036	7836173262041960	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-configure	1e770c8f94406b79
+994	1036	7836173262041960	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-configure	1e770c8f94406b79
+1036	1077	7836173262445823	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-build	938271c4676f8212
+1036	1077	7836173262445823	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-build	938271c4676f8212
+1078	1119	7836173262884162	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-install	2291c147bd4c3761
+1078	1119	7836173262884162	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-install	2291c147bd4c3761
+1120	1160	7836173263294171	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-test	d2c492c56205a744
+1120	1160	7836173263294171	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-test	d2c492c56205a744
+1160	1219	7836173263846639	CMakeFiles/glfw-populate-complete	9a90830c7a355242
+1160	1219	7836173263846639	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-done	9a90830c7a355242
+1160	1219	7836173263846639	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/CMakeFiles/glfw-populate-complete	9a90830c7a355242
+1160	1219	7836173263846639	C:/Users/LoiEt/Isart/2025_gp_2029_gp_2029_animation_programming-clavicle/TestVulkan/out/build/x64-release/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-done	9a90830c7a355242

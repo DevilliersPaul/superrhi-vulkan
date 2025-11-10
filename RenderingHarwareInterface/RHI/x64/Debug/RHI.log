@@ -1,2 +1,6 @@
-﻿  main.cpp
-  RHI.vcxproj -> C:\Users\LoiEt\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\RenderingHarwareInterface\x64\Debug\RHI.exe
+﻿  VulkanInstance.h
+  VulkanSurface.h
+  Génération de code en cours...
+x64\Debug\VulkanInstance.obj : warning LNK4042: objet spécifié plus d'une fois ; définitions supplémentaires ignorées
+x64\Debug\VulkanSurface.obj : warning LNK4042: objet spécifié plus d'une fois ; définitions supplémentaires ignorées
+  RHI.vcxproj -> C:\Users\LoiEt\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\RenderingHarwareInterface\x64\Debug\RHI.dll

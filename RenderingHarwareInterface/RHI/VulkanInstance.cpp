@@ -1,7 +1,20 @@
 #include "VulkanInstance.h"
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
 #include <stdexcept>
 #include <cstring>
-#include <vector>
+#include <iostream>
+
+
+const std::vector<const char*> validationLayers = {
+    "VK_LAYER_KHRONOS_validation"
+};
+
+#ifndef NDEBUG
+const bool enableValidationLayers = true;
+#else
+const bool enableValidationLayers = false;
+#endif
 
 
 extern VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(VkDebugUtilsMessageSeverityFlagBitsEXT,VkDebugUtilsMessageTypeFlagsEXT,const VkDebugUtilsMessengerCallbackDataEXT*, void*);
@@ -128,4 +141,13 @@ void VulkanInstance::Cleanup() {
         instance_ = VK_NULL_HANDLE;
     }
     volkFinalize();
+}
+VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
+    VkDebugUtilsMessageSeverityFlagBitsEXT severity,
+    VkDebugUtilsMessageTypeFlagsEXT type,
+    const VkDebugUtilsMessengerCallbackDataEXT* callbackData,
+    void* userData)
+{
+    std::cerr << "validation layer: " << callbackData->pMessage << std::endl;
+    return VK_FALSE;
 }

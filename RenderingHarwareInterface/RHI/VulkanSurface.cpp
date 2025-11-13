@@ -1,8 +1,10 @@
-#define GLFW_INCLUDE_VULKAN
 #include "VulkanSurface.h"
-#include <stdexcept>    
+
+#define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
-#include <vulkan/vulkan.h>
+
+#include <stdexcept>
+
 
 void VulkanSurface::Create(IInstance* instance, GLFWwindow* window) {
     instance_ = &static_cast<VulkanInstance&>(*instance);

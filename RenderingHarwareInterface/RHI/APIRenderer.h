@@ -14,6 +14,7 @@ class VulkanDevice;
 class VulkanSwapchain;
 class VulkanRenderPass;
 class VulkanFramebuffer;
+class VulkanPipeline;
 
 
 class APIRenderer {
@@ -33,4 +34,5 @@ private:
     VulkanSwapchain* swapchain_ = nullptr;
     VulkanRenderPass* renderPass_ = nullptr;
     VulkanFramebuffer* framebuffer_ = nullptr;
+    VulkanPipeline* pipeline_ = nullptr;
 };

@@ -5,6 +5,8 @@
 #include "VulkanSwapChain.h"
 #include "VulkanRenderPass.h"
 #include "VulkanFramebuffer.h"
+#include "VulkanPipeLine.h"
+#include "PipelineConfig.h"
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
@@ -42,7 +44,15 @@ void APIRenderer::Init(RenderAPI api) {
         framebuffer_ = new VulkanFramebuffer(device_,swapchain_,renderPass_);
         framebuffer_->Create();
 
-        std::cout << "[RHI] Vulkan instance + surface + device + swapchain + renderPass + framebuffer created\n";
+        pipeline_ = new VulkanPipeline(device_, swapchain_, renderPass_);
+        PipelineConfig config;
+        config.cullMode = CullMode::Back;
+        config.polygonMode = PolygonMode::Fill;
+        config.frontFace = FrontFace::Clockwise;
+        config.enableBlending = true;
+        pipeline_->CreateGraphics(config);
+
+        std::cout << "[RHI] Vulkan instance + surface + device + swapchain + renderPass + framebuffer + pipeline created\n";
         break;
     }
     default:
@@ -59,6 +69,7 @@ bool APIRenderer::ShouldClose() const {
 }
 
 void APIRenderer::Shutdown() {
+    if (pipeline_) { pipeline_->Cleanup(); delete renderPass_; renderPass_ = nullptr; }
     if (renderPass_) { renderPass_->Cleanup(); delete renderPass_; renderPass_ = nullptr; }
     if (swapchain_) { swapchain_->Cleanup(); delete device_; device_ = nullptr; }
     if (device_) {device_->Cleanup();delete device_;device_ = nullptr;}

@@ -13,16 +13,16 @@ void VulkanFramebuffer::Create() {
     for (size_t i = 0; i < imageViews.size(); ++i) {
         VkImageView attachments[] = { imageViews[i] };
 
-        VkFramebufferCreateInfo ci{};
-        ci.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
-        ci.renderPass = renderPass;
-        ci.attachmentCount = 1;
-        ci.pAttachments = attachments;
-        ci.width = extent.width;
-        ci.height = extent.height;
-        ci.layers = 1;
+        VkFramebufferCreateInfo createInfo{};
+        createInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
+        createInfo.renderPass = renderPass;
+        createInfo.attachmentCount = 1;
+        createInfo.pAttachments = attachments;
+        createInfo.width = extent.width;
+        createInfo.height = extent.height;
+        createInfo.layers = 1;
 
-        if (vkCreateFramebuffer(vkDevice, &ci, nullptr, &framebuffers_[i]) != VK_SUCCESS) {
+        if (vkCreateFramebuffer(vkDevice, &createInfo, nullptr, &framebuffers_[i]) != VK_SUCCESS) {
             throw std::runtime_error("failed to create framebuffer");
         }
     }

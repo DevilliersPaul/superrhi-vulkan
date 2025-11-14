@@ -136,8 +136,10 @@
     <ClCompile Include="APIRenderer.cpp" />
     <ClCompile Include="VulkanDevice.cpp" />
     <ClCompile Include="VulkanDevice.h" />
+    <ClCompile Include="VulkanFramebuffer.cpp" />
     <ClCompile Include="VulkanInstance.cpp" />
     <ClCompile Include="VulkanInstance.h" />
+    <ClCompile Include="VulkanRenderPass.cpp" />
     <ClCompile Include="VulkanSurface.cpp" />
     <ClCompile Include="VulkanSurface.h" />
     <ClCompile Include="VulkanSwapChain.cpp" />
@@ -145,9 +147,13 @@
   <ItemGroup>
     <ClInclude Include="APIRenderer.h" />
     <ClInclude Include="IDevice.h" />
+    <ClInclude Include="IFramebuffer.h" />
     <ClInclude Include="IInstance.h" />
+    <ClInclude Include="IRenderPass.h" />
     <ClInclude Include="ISurface.h" />
     <ClInclude Include="ISwapChain.h" />
+    <ClInclude Include="VulkanFramebuffer.h" />
+    <ClInclude Include="VulkanRenderPass.h" />
     <ClInclude Include="VulkanSwapChain.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -12,6 +12,8 @@ class VulkanInstance;
 class VulkanSurface;
 class VulkanDevice;  
 class VulkanSwapchain;
+class VulkanRenderPass;
+class VulkanFramebuffer;
 
 
 class APIRenderer {
@@ -29,4 +31,6 @@ private:
     VulkanSurface* surface_ = nullptr;
     VulkanDevice* device_ = nullptr;
     VulkanSwapchain* swapchain_ = nullptr;
+    VulkanRenderPass* renderPass_ = nullptr;
+    VulkanFramebuffer* framebuffer_ = nullptr;
 };

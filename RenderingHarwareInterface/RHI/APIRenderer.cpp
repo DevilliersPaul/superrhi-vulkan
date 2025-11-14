@@ -3,6 +3,8 @@
 #include "VulkanSurface.h"
 #include "VulkanDevice.h" 
 #include "VulkanSwapChain.h"
+#include "VulkanRenderPass.h"
+#include "VulkanFramebuffer.h"
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
@@ -34,7 +36,13 @@ void APIRenderer::Init(RenderAPI api) {
         swapchain_ = new VulkanSwapchain(instance_, surface_, device_);
         swapchain_->Create(instance_,surface_,device_,window_);
 
-        std::cout << "[RHI] Vulkan instance + surface + device + swapchain created\n";
+        renderPass_ = new VulkanRenderPass(device_, swapchain_);
+        renderPass_->Create();
+
+        framebuffer_ = new VulkanFramebuffer(device_,swapchain_,renderPass_);
+        framebuffer_->Create();
+
+        std::cout << "[RHI] Vulkan instance + surface + device + swapchain + renderPass + framebuffer created\n";
         break;
     }
     default:
@@ -51,7 +59,8 @@ bool APIRenderer::ShouldClose() const {
 }
 
 void APIRenderer::Shutdown() {
-    if (swapchain_) { swapchain_->Cleanup(); delete device_; device_ = nullptr;}
+    if (renderPass_) { renderPass_->Cleanup(); delete renderPass_; renderPass_ = nullptr; }
+    if (swapchain_) { swapchain_->Cleanup(); delete device_; device_ = nullptr; }
     if (device_) {device_->Cleanup();delete device_;device_ = nullptr;}
     if (surface_) { surface_->Cleanup(); delete surface_; surface_ = nullptr; }
     if (instance_) { instance_->Cleanup(); delete instance_; instance_ = nullptr; }

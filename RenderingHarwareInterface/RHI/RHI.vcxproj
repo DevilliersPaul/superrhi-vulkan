@@ -104,6 +104,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>C:\VulkanSDK\1.4.313.2\Include;..\..\Lib\Volk;C:\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\Lib\GLFW\include;C:\glfw-3.4.bin.WIN64\glfw-3.4.bin.WIN64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PrecompiledHeaderFile>VK_NO_PROTOTYPES;</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -121,6 +122,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>C:\glfw-3.4.bin.WIN64\glfw-3.4.bin.WIN64\include;C:\VulkanSDK\1.4.313.2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -132,15 +134,21 @@
   <ItemGroup>
     <ClCompile Include="..\..\Lib\Volk\volk.c" />
     <ClCompile Include="APIRenderer.cpp" />
+    <ClCompile Include="VulkanDevice.cpp" />
+    <ClCompile Include="VulkanDevice.h" />
     <ClCompile Include="VulkanInstance.cpp" />
     <ClCompile Include="VulkanInstance.h" />
     <ClCompile Include="VulkanSurface.cpp" />
     <ClCompile Include="VulkanSurface.h" />
+    <ClCompile Include="VulkanSwapChain.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="APIRenderer.h" />
+    <ClInclude Include="IDevice.h" />
     <ClInclude Include="IInstance.h" />
     <ClInclude Include="ISurface.h" />
+    <ClInclude Include="ISwapChain.h" />
+    <ClInclude Include="VulkanSwapChain.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

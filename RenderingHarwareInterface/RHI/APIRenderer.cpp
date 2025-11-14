@@ -1,6 +1,8 @@
 #include "APIRenderer.h"
 #include "VulkanInstance.h"
 #include "VulkanSurface.h"
+#include "VulkanDevice.h" 
+#include "VulkanSwapChain.h"
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
@@ -26,7 +28,13 @@ void APIRenderer::Init(RenderAPI api) {
         surface_ = new VulkanSurface();
         surface_->Create(instance_, window_);
 
-        std::cout << "[RHI] Vulkan instance + surface created\n";
+        device_ = new VulkanDevice(instance_,surface_);
+        device_->Create();
+
+        swapchain_ = new VulkanSwapchain(instance_, surface_, device_);
+        swapchain_->Create(instance_,surface_,device_,window_);
+
+        std::cout << "[RHI] Vulkan instance + surface + device + swapchain created\n";
         break;
     }
     default:
@@ -43,6 +51,8 @@ bool APIRenderer::ShouldClose() const {
 }
 
 void APIRenderer::Shutdown() {
+    if (swapchain_) { swapchain_->Cleanup(); delete device_; device_ = nullptr;}
+    if (device_) {device_->Cleanup();delete device_;device_ = nullptr;}
     if (surface_) { surface_->Cleanup(); delete surface_; surface_ = nullptr; }
     if (instance_) { instance_->Cleanup(); delete instance_; instance_ = nullptr; }
 

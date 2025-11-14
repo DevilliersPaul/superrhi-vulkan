@@ -8,8 +8,11 @@ enum class RenderAPI {
 };
 
 struct GLFWwindow;     
-class VulkanInstance;  
-class VulkanSurface;  
+class VulkanInstance;
+class VulkanSurface;
+class VulkanDevice;  
+class VulkanSwapchain;
+
 
 class APIRenderer {
 public:
@@ -24,4 +27,6 @@ private:
     GLFWwindow* window_ = nullptr;
     VulkanInstance* instance_ = nullptr;
     VulkanSurface* surface_ = nullptr;
+    VulkanDevice* device_ = nullptr;
+    VulkanSwapchain* swapchain_ = nullptr;
 };

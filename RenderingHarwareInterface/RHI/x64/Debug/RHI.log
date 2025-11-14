@@ -1,10 +1,14 @@
 ﻿  volk.c
   APIRenderer.cpp
+  VulkanDevice.cpp
+  VulkanDevice.h
   VulkanInstance.cpp
   VulkanInstance.h
   VulkanSurface.cpp
   VulkanSurface.h
-  Generating Code...
-x64\Debug\VulkanInstance.obj : warning LNK4042: object specified more than once; extras ignored
-x64\Debug\VulkanSurface.obj : warning LNK4042: object specified more than once; extras ignored
-  RHI.vcxproj -> C:\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\RenderingHarwareInterface\x64\Debug\RHI.lib
+  VulkanSwapChain.cpp
+  Génération de code en cours...
+x64\Debug\VulkanDevice.obj : warning LNK4042: objet spécifié plus d'une fois ; définitions supplémentaires ignorées
+x64\Debug\VulkanInstance.obj : warning LNK4042: objet spécifié plus d'une fois ; définitions supplémentaires ignorées
+x64\Debug\VulkanSurface.obj : warning LNK4042: objet spécifié plus d'une fois ; définitions supplémentaires ignorées
+  RHI.vcxproj -> C:\Users\LoiEt\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\RenderingHarwareInterface\x64\Debug\RHI.lib

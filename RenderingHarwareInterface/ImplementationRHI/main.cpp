@@ -1,20 +1,34 @@
-#include "../RHI/APIRenderer.h"
+
 #include <iostream>
+#include "../RHI/RHI.h"
 
 int main() {
     try {
-        APIRenderer renderer;
-        renderer.Init(RenderAPI::VULKAN);
 
-        while (!renderer.ShouldClose()) {
-            renderer.Poll();
+        RHI_Init(RenderAPI::VULKAN, 800, 600, "RHI Demo");
+
+        RHI_CreateInstance();
+        RHI_CreateSurface();
+        RHI_CreateDevice();
+        RHI_CreateSwapchain();
+        RHI_CreateRenderPass();
+        RHI_CreateFramebuffers();
+        PipelineConfig config;
+        config.cullMode = CullMode::Back;
+        config.polygonMode = PolygonMode::Fill;
+        config.frontFace = FrontFace::Clockwise;
+        config.enableBlending = true;
+        RHI_CreatePipeline(config);
+
+        while (!RHI_ShouldClose()) {
+            RHI_PollEvents();
         }
+        RHI_Shutdown();
+    }
+    catch (const std::exception& exception) {
+        std::cerr << "Fatal error: " << exception.what() << '\n';
+        return EXIT_FAILURE;
+    }
 
-        renderer.Shutdown();
-    }
-    catch (const std::exception& e) {
-        std::cerr << "Error: " << e.what() << "\n";
-        return 1;
-    }
-    return 0;
+    return EXIT_SUCCESS;
 }

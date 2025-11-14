@@ -134,6 +134,7 @@
   <ItemGroup>
     <ClCompile Include="..\..\Lib\Volk\volk.c" />
     <ClCompile Include="APIRenderer.cpp" />
+    <ClCompile Include="RHI.cpp" />
     <ClCompile Include="VulkanDevice.cpp" />
     <ClCompile Include="VulkanDevice.h" />
     <ClCompile Include="VulkanFramebuffer.cpp" />
@@ -155,6 +156,7 @@
     <ClInclude Include="ISurface.h" />
     <ClInclude Include="ISwapChain.h" />
     <ClInclude Include="PipelineConfig.h" />
+    <ClInclude Include="RHI.h" />
     <ClInclude Include="VulkanFramebuffer.h" />
     <ClInclude Include="VulkanPipeLine.h" />
     <ClInclude Include="VulkanRenderPass.h" />

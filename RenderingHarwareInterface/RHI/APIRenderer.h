@@ -1,38 +1,48 @@
+
 #pragma once
 
-#include "IInstance.h"
-#include "ISurface.h"
+#include "RHI.h"          
 
-enum class RenderAPI {
-    VULKAN
-};
+class IInstance;
+class ISurface;
+class IDevice;
+class ISwapchain;
+class IRenderPass;
+class IFramebuffer;
+class IPipeline;
 
-struct GLFWwindow;     
-class VulkanInstance;
-class VulkanSurface;
-class VulkanDevice;  
-class VulkanSwapchain;
-class VulkanRenderPass;
-class VulkanFramebuffer;
-class VulkanPipeline;
-
+struct GLFWwindow;
 
 class APIRenderer {
 public:
-    void Init(RenderAPI api);
+    APIRenderer() = default;
+    ~APIRenderer();
+
+    void Init(RenderAPI api, int width, int height, const char* title);
+
+    void CreateInstance();
+    void CreateSurface();
+    void CreateDevice();
+    void CreateSwapchain();
+    void CreateRenderPass();
+    void CreateFramebuffers();
+    void CreatePipeline(const PipelineConfig& cfg);
+
     void Poll();
     bool ShouldClose() const;
+
     void Shutdown();
 
 private:
     RenderAPI api_ = RenderAPI::VULKAN;
 
     GLFWwindow* window_ = nullptr;
-    VulkanInstance* instance_ = nullptr;
-    VulkanSurface* surface_ = nullptr;
-    VulkanDevice* device_ = nullptr;
-    VulkanSwapchain* swapchain_ = nullptr;
-    VulkanRenderPass* renderPass_ = nullptr;
-    VulkanFramebuffer* framebuffer_ = nullptr;
-    VulkanPipeline* pipeline_ = nullptr;
+
+    IInstance* instance_ = nullptr;
+    ISurface* surface_ = nullptr;
+    IDevice* device_ = nullptr;
+    ISwapchain* swapchain_ = nullptr;
+    IRenderPass* renderPass_ = nullptr;
+    IFramebuffer* framebuffer_ = nullptr;
+    IPipeline* pipeline_ = nullptr;
 };

@@ -27,9 +27,9 @@ public:
     void Cleanup() override;  
 
     VkPhysicalDevice GetVkPhysicalDevice() const { return physicalDevice_; }
-    VkDevice         GetVkDevice()         const { return device_; }
-    VkQueue          GetGraphicsQueue()    const { return graphicsQueue_; }
-    VkQueue          GetPresentQueue()     const { return presentQueue_; }
+    VkDevice GetVkDevice() const { return device_; }
+    VkQueue GetGraphicsQueue() const { return graphicsQueue_; }
+    VkQueue GetPresentQueue() const { return presentQueue_; }
     QueueFamilyIndices FindQueueFamilies(VkPhysicalDevice device);
 
 private:
@@ -37,9 +37,9 @@ private:
     VulkanSurface* surface_ = nullptr;
 
     VkPhysicalDevice physicalDevice_ = VK_NULL_HANDLE;
-    VkDevice         device_ = VK_NULL_HANDLE;
-    VkQueue          graphicsQueue_ = VK_NULL_HANDLE;
-    VkQueue          presentQueue_ = VK_NULL_HANDLE;
+    VkDevice device_ = VK_NULL_HANDLE;
+    VkQueue graphicsQueue_ = VK_NULL_HANDLE;
+    VkQueue presentQueue_ = VK_NULL_HANDLE;
 
     void PickPhysicalDevice();
     void CreateLogicalDevice();

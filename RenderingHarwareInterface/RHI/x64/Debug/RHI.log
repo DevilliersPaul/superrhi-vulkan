@@ -3,6 +3,8 @@
   RHI.cpp
   VulkanBuffer.cpp
   VulkanBuffer.h
+  VulkanCommandBuffer.cpp
+  VulkanCommandPool.cpp
   VulkanDevice.cpp
   VulkanDevice.h
   VulkanFramebuffer.cpp

@@ -22,6 +22,8 @@ public:
     void Cleanup() override;
 
     const std::vector<VkFramebuffer>& GetFramebuffers() const { return framebuffers_; }
+    VkFramebuffer GetFramebuffer(uint32_t index) const { return framebuffers_.at(index);}
+
 
 private:
     VulkanDevice* device_ = nullptr;

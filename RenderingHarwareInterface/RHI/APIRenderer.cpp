@@ -180,11 +180,7 @@ void APIRenderer::CreateBuffer() {
         const uint32_t dataSize = sizeof(vertices);
 
         buffer_ = new VulkanBuffer();
-        buffer_->CreateVertexBuffer(
-            device_,               
-            vertices,              
-            dataSize               
-        );
+        buffer_->CreateVertexBuffer(device_,vertices,dataSize);
 
         std::cout << "[RHI] Vulkan vertex buffer created\n";
         break;

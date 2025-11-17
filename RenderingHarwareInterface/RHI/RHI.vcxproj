@@ -137,6 +137,8 @@
     <ClCompile Include="RHI.cpp" />
     <ClCompile Include="VulkanBuffer.cpp" />
     <ClCompile Include="VulkanBuffer.h" />
+    <ClCompile Include="VulkanCommandBuffer.cpp" />
+    <ClCompile Include="VulkanCommandPool.cpp" />
     <ClCompile Include="VulkanDevice.cpp" />
     <ClCompile Include="VulkanDevice.h" />
     <ClCompile Include="VulkanFramebuffer.cpp" />
@@ -151,6 +153,8 @@
   <ItemGroup>
     <ClInclude Include="APIRenderer.h" />
     <ClInclude Include="IBuffer.h" />
+    <ClInclude Include="ICommandBuffer.h" />
+    <ClInclude Include="ICommandPool.h" />
     <ClInclude Include="IDevice.h" />
     <ClInclude Include="IFramebuffer.h" />
     <ClInclude Include="IInstance.h" />
@@ -160,6 +164,8 @@
     <ClInclude Include="ISwapChain.h" />
     <ClInclude Include="PipelineConfig.h" />
     <ClInclude Include="RHI.h" />
+    <ClInclude Include="VulkanCommandBuffer.h" />
+    <ClInclude Include="VulkanCommandPool.h" />
     <ClInclude Include="VulkanFramebuffer.h" />
     <ClInclude Include="VulkanPipeLine.h" />
     <ClInclude Include="VulkanRenderPass.h" />

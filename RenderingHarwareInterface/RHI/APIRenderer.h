@@ -10,6 +10,7 @@ class ISwapchain;
 class IRenderPass;
 class IFramebuffer;
 class IPipeline;
+class IBuffer;
 
 struct GLFWwindow;
 
@@ -27,6 +28,7 @@ public:
     void CreateRenderPass();
     void CreateFramebuffers();
     void CreatePipeline(const PipelineConfig& cfg);
+    void CreateBuffer();
 
     void Poll();
     bool ShouldClose() const;
@@ -45,4 +47,5 @@ private:
     IRenderPass* renderPass_ = nullptr;
     IFramebuffer* framebuffer_ = nullptr;
     IPipeline* pipeline_ = nullptr;
+    IBuffer* buffer_ = nullptr;
 };

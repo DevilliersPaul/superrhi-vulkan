@@ -19,6 +19,7 @@ int main() {
         config.frontFace = FrontFace::Clockwise;
         config.enableBlending = true;
         RHI_CreatePipeline(config);
+        RHI_CreateBuffer();
 
         while (!RHI_ShouldClose()) {
             RHI_PollEvents();

@@ -7,6 +7,7 @@
 #include "IRenderPass.h"
 #include "IFramebuffer.h"
 #include "IPipeline.h"
+#include "IBuffer.h"
 
 #include "VulkanInstance.h"
 #include "VulkanSurface.h"
@@ -15,12 +16,15 @@
 #include "VulkanRenderPass.h"
 #include "VulkanFramebuffer.h"
 #include "VulkanPipeline.h"
+#include "VulkanBuffer.h"
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
 #include <stdexcept>
 #include <iostream>
+#include <glm/glm.hpp>
+
 
 APIRenderer::~APIRenderer() {
     Shutdown();
@@ -159,6 +163,40 @@ void APIRenderer::CreatePipeline(const PipelineConfig& cfg) {
     }
 }
 
+void APIRenderer::CreateBuffer() {
+    switch (api_) {
+    case RenderAPI::VULKAN: {
+        struct Vertex {
+            glm::vec2 pos;
+            glm::vec3 color;
+        };
+
+        const Vertex vertices[] = {
+            {{ 0.0f, -0.5f }, { 1.0f, 0.0f, 0.0f }},
+            {{ 0.5f,  0.5f }, { 0.0f, 1.0f, 0.0f }},
+            {{-0.5f,  0.5f }, { 0.0f, 0.0f, 1.0f }},
+        };
+
+        const uint32_t dataSize = sizeof(vertices);
+
+        buffer_ = new VulkanBuffer();
+        buffer_->CreateVertexBuffer(
+            device_,               
+            vertices,              
+            dataSize               
+        );
+
+        std::cout << "[RHI] Vulkan vertex buffer created\n";
+        break;
+    }
+    case RenderAPI::MODERN_GL: {
+      
+        break;
+    }
+    }
+}
+
+
 void APIRenderer::Poll() {
     glfwPollEvents();
 }
@@ -168,7 +206,7 @@ bool APIRenderer::ShouldClose() const {
 }
 
 void APIRenderer::Shutdown() {
-
+    if (buffer_) { buffer_->Cleanup(), delete buffer_; buffer_ = nullptr; }
     if (pipeline_) { pipeline_->Cleanup();    delete pipeline_;    pipeline_ = nullptr; }
     if (framebuffer_) { framebuffer_->Cleanup(); delete framebuffer_; framebuffer_ = nullptr; }
     if (renderPass_) { renderPass_->Cleanup();  delete renderPass_;  renderPass_ = nullptr; }

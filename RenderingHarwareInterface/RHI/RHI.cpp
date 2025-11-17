@@ -29,6 +29,9 @@ void RHI_CreateFramebuffers() {
 void RHI_CreatePipeline(const PipelineConfig& cfg) {
     g_renderer.CreatePipeline(cfg);
 }
+void RHI_CreateBuffer() {
+    g_renderer.CreateBuffer();
+}
 
 void RHI_PollEvents() {
     g_renderer.Poll();

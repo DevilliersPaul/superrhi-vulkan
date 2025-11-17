@@ -1,4 +1,3 @@
-// RHI.h  (dans ta lib RHI, public pour le client)
 #pragma once
 
 #include "PipelineConfig.h"   
@@ -17,6 +16,7 @@ void RHI_CreateSwapchain();
 void RHI_CreateRenderPass();
 void RHI_CreateFramebuffers();
 void RHI_CreatePipeline(const PipelineConfig& cfg);
+void RHI_CreateBuffer();
 
 void RHI_PollEvents();
 bool RHI_ShouldClose();

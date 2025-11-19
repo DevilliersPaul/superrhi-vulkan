@@ -136,18 +136,14 @@
     <ClCompile Include="APIRenderer.cpp" />
     <ClCompile Include="RHI.cpp" />
     <ClCompile Include="VulkanBuffer.cpp" />
-    <ClCompile Include="VulkanBuffer.h" />
     <ClCompile Include="VulkanCommandBuffer.cpp" />
     <ClCompile Include="VulkanCommandPool.cpp" />
     <ClCompile Include="VulkanDevice.cpp" />
-    <ClCompile Include="VulkanDevice.h" />
     <ClCompile Include="VulkanFramebuffer.cpp" />
     <ClCompile Include="VulkanInstance.cpp" />
-    <ClCompile Include="VulkanInstance.h" />
     <ClCompile Include="VulkanPipeline.cpp" />
     <ClCompile Include="VulkanRenderPass.cpp" />
     <ClCompile Include="VulkanSurface.cpp" />
-    <ClCompile Include="VulkanSurface.h" />
     <ClCompile Include="VulkanSwapChain.cpp" />
   </ItemGroup>
   <ItemGroup>

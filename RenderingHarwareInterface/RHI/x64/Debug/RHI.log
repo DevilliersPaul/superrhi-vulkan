@@ -2,22 +2,14 @@
   APIRenderer.cpp
   RHI.cpp
   VulkanBuffer.cpp
-  VulkanBuffer.h
   VulkanCommandBuffer.cpp
   VulkanCommandPool.cpp
   VulkanDevice.cpp
-  VulkanDevice.h
   VulkanFramebuffer.cpp
   VulkanInstance.cpp
-  VulkanInstance.h
   VulkanPipeline.cpp
   VulkanRenderPass.cpp
   VulkanSurface.cpp
-  VulkanSurface.h
   VulkanSwapChain.cpp
   Generating Code...
-x64\Debug\VulkanBuffer.obj : warning LNK4042: object specified more than once; extras ignored
-x64\Debug\VulkanDevice.obj : warning LNK4042: object specified more than once; extras ignored
-x64\Debug\VulkanInstance.obj : warning LNK4042: object specified more than once; extras ignored
-x64\Debug\VulkanSurface.obj : warning LNK4042: object specified more than once; extras ignored
   RHI.vcxproj -> C:\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\RenderingHarwareInterface\x64\Debug\RHI.lib

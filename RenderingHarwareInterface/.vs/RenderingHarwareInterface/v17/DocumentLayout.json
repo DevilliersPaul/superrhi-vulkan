@@ -1,54 +1,66 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\",
+  "WorkspaceRootPath": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\RHI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{60A27271-6D32-41FB-B6A8-363305C01DDB}|ImplementationRHI\\ImplementationRHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{60A27271-6D32-41FB-B6A8-363305C01DDB}|ImplementationRHI\\ImplementationRHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{60A27271-6D32-41FB-B6A8-363305C01DDB}|ImplementationRHI\\ImplementationRHI.vcxproj|solutionrelative:ImplementationRHI\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanCommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandPool.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\ICommandPool.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\ICommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanCommandBuffer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanFramebuffer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\RHI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanFramebuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\APIRenderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\APIRenderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\RHI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\APIRenderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\APIRenderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanCommandPool.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanCommandPool.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanInstance.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandPool.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\ICommandPool.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanCommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\ICommandBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanFramebuffer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanFramebuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanInstance.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanInstance.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D205F473-566E-4401-9585-476C84F17498}|RHI\\RHI.vcxproj|solutionrelative:RHI\\VulkanCommandPool.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,111 +70,20 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 8,
               "Title": "ICommandPool.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandPool.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandPool.h",
               "RelativeDocumentMoniker": "RHI\\ICommandPool.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandPool.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandPool.h",
               "RelativeToolTip": "RHI\\ICommandPool.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2025-11-17T12:45:10.401Z",
               "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "RHI.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.h",
-              "RelativeDocumentMoniker": "RHI\\RHI.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.h",
-              "RelativeToolTip": "RHI\\RHI.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-17T14:38:56.555Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ICommandBuffer.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandBuffer.h",
-              "RelativeDocumentMoniker": "RHI\\ICommandBuffer.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandBuffer.h",
-              "RelativeToolTip": "RHI\\ICommandBuffer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-17T14:29:54.231Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "VulkanFramebuffer.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.h",
-              "RelativeDocumentMoniker": "RHI\\VulkanFramebuffer.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.h",
-              "RelativeToolTip": "RHI\\VulkanFramebuffer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAABYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-17T14:27:29.405Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "VulkanCommandBuffer.cpp",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.cpp",
-              "RelativeDocumentMoniker": "RHI\\VulkanCommandBuffer.cpp",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.cpp",
-              "RelativeToolTip": "RHI\\VulkanCommandBuffer.cpp",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAAGkAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-17T14:25:32.102Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "VulkanCommandBuffer.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.h",
-              "RelativeDocumentMoniker": "RHI\\VulkanCommandBuffer.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.h",
-              "RelativeToolTip": "RHI\\VulkanCommandBuffer.h",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABgAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-17T14:25:05.513Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "VulkanBuffer.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanBuffer.h",
-              "RelativeDocumentMoniker": "RHI\\VulkanBuffer.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanBuffer.h",
-              "RelativeToolTip": "RHI\\VulkanBuffer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-17T14:21:55.043Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "VulkanCommandPool.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.h",
-              "RelativeDocumentMoniker": "RHI\\VulkanCommandPool.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.h",
-              "RelativeToolTip": "RHI\\VulkanCommandPool.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-17T14:16:57.301Z",
               "EditorCaption": ""
             },
             {
@@ -175,55 +96,179 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RHI.cpp",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.cpp",
+              "RelativeDocumentMoniker": "RHI\\RHI.cpp",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.cpp",
+              "RelativeToolTip": "RHI\\RHI.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-17T15:55:36.359Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "VulkanCommandBuffer.cpp",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.cpp",
+              "RelativeDocumentMoniker": "RHI\\VulkanCommandBuffer.cpp",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.cpp",
+              "RelativeToolTip": "RHI\\VulkanCommandBuffer.cpp",
+              "ViewState": "AgIAADkAAAAAAAAAAAAMwFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-17T14:25:32.102Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "main.cpp",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp",
               "RelativeDocumentMoniker": "ImplementationRHI\\main.cpp",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\ImplementationRHI\\main.cpp",
               "RelativeToolTip": "ImplementationRHI\\main.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-11-10T10:36:13.207Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "VulkanInstance.h",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanInstance.h",
-              "RelativeDocumentMoniker": "RHI\\VulkanInstance.h",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanInstance.h",
-              "RelativeToolTip": "RHI\\VulkanInstance.h",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "APIRenderer.cpp",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\APIRenderer.cpp",
+              "RelativeDocumentMoniker": "RHI\\APIRenderer.cpp",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\APIRenderer.cpp",
+              "RelativeToolTip": "RHI\\APIRenderer.cpp",
+              "ViewState": "AgIAAJEAAAAAAAAAAAAgwDIBAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-17T15:52:32.155Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RHI.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.h",
+              "RelativeDocumentMoniker": "RHI\\RHI.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\RHI.h",
+              "RelativeToolTip": "RHI\\RHI.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-10T12:18:43.689Z",
+              "WhenOpened": "2025-11-17T14:38:56.555Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "APIRenderer.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\APIRenderer.h",
+              "RelativeDocumentMoniker": "RHI\\APIRenderer.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\APIRenderer.h",
+              "RelativeToolTip": "RHI\\APIRenderer.h",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACIAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-17T15:51:21.981Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "VulkanFramebuffer.cpp",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.cpp",
-              "RelativeDocumentMoniker": "RHI\\VulkanFramebuffer.cpp",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.cpp",
-              "RelativeToolTip": "RHI\\VulkanFramebuffer.cpp",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABkAAABFAAAAAAAAAA==",
+              "Title": "VulkanCommandPool.cpp",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.cpp",
+              "RelativeDocumentMoniker": "RHI\\VulkanCommandPool.cpp",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.cpp",
+              "RelativeToolTip": "RHI\\VulkanCommandPool.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-14T12:33:24.094Z",
+              "WhenOpened": "2025-11-17T14:20:20.389Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "VulkanCommandPool.cpp",
-              "DocumentMoniker": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.cpp",
-              "RelativeDocumentMoniker": "RHI\\VulkanCommandPool.cpp",
-              "ToolTip": "C:\\Users\\LoiEt\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.cpp",
-              "RelativeToolTip": "RHI\\VulkanCommandPool.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-17T14:20:20.389Z",
+              "DocumentIndex": 7,
+              "Title": "VulkanCommandPool.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.h",
+              "RelativeDocumentMoniker": "RHI\\VulkanCommandPool.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandPool.h",
+              "RelativeToolTip": "RHI\\VulkanCommandPool.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-17T14:16:57.301Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ICommandBuffer.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandBuffer.h",
+              "RelativeDocumentMoniker": "RHI\\ICommandBuffer.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\ICommandBuffer.h",
+              "RelativeToolTip": "RHI\\ICommandBuffer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-17T14:29:54.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "VulkanFramebuffer.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.h",
+              "RelativeDocumentMoniker": "RHI\\VulkanFramebuffer.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.h",
+              "RelativeToolTip": "RHI\\VulkanFramebuffer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-17T14:27:29.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "VulkanCommandBuffer.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.h",
+              "RelativeDocumentMoniker": "RHI\\VulkanCommandBuffer.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanCommandBuffer.h",
+              "RelativeToolTip": "RHI\\VulkanCommandBuffer.h",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABgAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-17T14:25:05.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "VulkanBuffer.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanBuffer.h",
+              "RelativeDocumentMoniker": "RHI\\VulkanBuffer.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanBuffer.h",
+              "RelativeToolTip": "RHI\\VulkanBuffer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-17T14:21:55.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "VulkanInstance.h",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanInstance.h",
+              "RelativeDocumentMoniker": "RHI\\VulkanInstance.h",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanInstance.h",
+              "RelativeToolTip": "RHI\\VulkanInstance.h",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-10T12:18:43.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "VulkanFramebuffer.cpp",
+              "DocumentMoniker": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.cpp",
+              "RelativeDocumentMoniker": "RHI\\VulkanFramebuffer.cpp",
+              "ToolTip": "C:\\Isart\\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\\RenderingHarwareInterface\\RHI\\VulkanFramebuffer.cpp",
+              "RelativeToolTip": "RHI\\VulkanFramebuffer.cpp",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABkAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-14T12:33:24.094Z"
             }
           ]
         }

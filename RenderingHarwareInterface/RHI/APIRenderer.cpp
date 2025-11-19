@@ -8,6 +8,10 @@
 #include "IFramebuffer.h"
 #include "IPipeline.h"
 #include "IBuffer.h"
+#include "ICommandPool.h"
+#include "ICommandBuffer.h"
+
+
 
 #include "VulkanInstance.h"
 #include "VulkanSurface.h"
@@ -17,10 +21,13 @@
 #include "VulkanFramebuffer.h"
 #include "VulkanPipeline.h"
 #include "VulkanBuffer.h"
+#include "VulkanCommandPool.h"
+#include "VulkanCommandBuffer.h"
+
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
-
+#include <volk.h>
 #include <stdexcept>
 #include <iostream>
 #include <glm/glm.hpp>
@@ -191,7 +198,160 @@ void APIRenderer::CreateBuffer() {
     }
     }
 }
+void APIRenderer::CreateCommandPool() {
+    if (api_ != RenderAPI::VULKAN)
+        return;
 
+    if (!device_) {
+        throw std::runtime_error("CreateCommandPool: device is null");
+    }
+
+    auto* vkCommandPool = new VulkanCommandPool();
+    vkCommandPool->Create(device_); 
+
+    commandPool_ = vkCommandPool;
+
+    std::cout << "[RHI] Vulkan command pool created\n";
+}
+void APIRenderer::CreateCommandBuffers() {
+    if (api_ != RenderAPI::VULKAN)
+        return;
+
+    if (!device_ || !swapchain_ || !renderPass_ || !framebuffer_ || !pipeline_ || !buffer_ || !commandPool_) {
+        throw std::runtime_error("CreateCommandBuffers: missing resources");
+    }
+
+    auto* vkDevice = static_cast<VulkanDevice*>(device_);
+    auto* vkSwapchain = static_cast<VulkanSwapchain*>(swapchain_);
+    auto* vkRenderPass = static_cast<VulkanRenderPass*>(renderPass_);
+    auto* vkFramebuffer = static_cast<VulkanFramebuffer*>(framebuffer_);
+    auto* vkPipeline = static_cast<VulkanPipeline*>(pipeline_);
+    auto* vkBuffer = static_cast<VulkanBuffer*>(buffer_);
+    auto* vkCommandPool = static_cast<VulkanCommandPool*>(commandPool_);
+
+    auto* vkCmdBuffer = new VulkanCommandBuffer(
+        vkDevice,
+        vkSwapchain,
+        vkRenderPass,
+        vkFramebuffer,
+        vkPipeline,
+        vkBuffer,
+        vkCommandPool
+    );
+
+    uint32_t imageCount = (uint32_t)vkSwapchain->GetImageViews().size();
+
+    vkCmdBuffer->Allocate(imageCount);
+
+    commandBuffer_ = vkCmdBuffer;
+
+    std::cout << "[RHI] Vulkan command buffers created (" << imageCount << " buffers)\n";
+}
+
+
+void APIRenderer::DrawFrame() {
+    switch (api_) {
+    case RenderAPI::VULKAN: {
+        if (!device_ || !swapchain_ || !commandBuffer_)
+            return;
+
+        auto* vkDevice = static_cast<VulkanDevice*>(device_);
+        auto* vkSwapchain = static_cast<VulkanSwapchain*>(swapchain_);
+        auto* vkCmdBuffer = static_cast<VulkanCommandBuffer*>(commandBuffer_);
+
+        VkDevice        device = vkDevice->GetVkDevice();
+        VkSwapchainKHR  swapchain = vkSwapchain->GetVkSwapchain();
+        VkQueue         graphicsQueue = vkDevice->GetGraphicsQueue();
+        VkQueue         presentQueue = vkDevice->GetPresentQueue();
+        VkSemaphoreCreateInfo semInfo{};
+        semInfo.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
+
+        VkSemaphore imageAvailable = VK_NULL_HANDLE;
+        VkSemaphore renderFinished = VK_NULL_HANDLE;
+
+        if (vkCreateSemaphore(device, &semInfo, nullptr, &imageAvailable) != VK_SUCCESS ||
+            vkCreateSemaphore(device, &semInfo, nullptr, &renderFinished) != VK_SUCCESS) {
+            throw std::runtime_error("failed to create semaphores");
+        }
+        uint32_t imageIndex = 0;
+        VkResult result = vkAcquireNextImageKHR(
+            device,
+            swapchain,
+            UINT64_MAX,
+            imageAvailable,  
+            VK_NULL_HANDLE,
+            &imageIndex
+        );
+
+        if (result == VK_ERROR_OUT_OF_DATE_KHR) {
+            vkDestroySemaphore(device, imageAvailable, nullptr);
+            vkDestroySemaphore(device, renderFinished, nullptr);
+            return;
+        }
+        if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR) {
+            vkDestroySemaphore(device, imageAvailable, nullptr);
+            vkDestroySemaphore(device, renderFinished, nullptr);
+            throw std::runtime_error("failed to acquire swap chain image");
+        }
+
+        commandBuffer_->Reset(imageIndex);
+        commandBuffer_->Record(imageIndex);
+
+        const auto& vkCmds = vkCmdBuffer->GetVkCommandBuffers();
+        VkCommandBuffer cmd = vkCmds[imageIndex];
+
+        VkSemaphore waitSemaphores[] = { imageAvailable };
+        VkPipelineStageFlags waitStages[] = {
+            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT
+        };
+        VkSemaphore signalSemaphores[] = { renderFinished };
+
+        VkSubmitInfo submitInfo{};
+        submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+        submitInfo.waitSemaphoreCount = 1;
+        submitInfo.pWaitSemaphores = waitSemaphores;
+        submitInfo.pWaitDstStageMask = waitStages;
+        submitInfo.commandBufferCount = 1;
+        submitInfo.pCommandBuffers = &cmd;
+        submitInfo.signalSemaphoreCount = 1;
+        submitInfo.pSignalSemaphores = signalSemaphores;
+
+        if (vkQueueSubmit(graphicsQueue, 1, &submitInfo, VK_NULL_HANDLE) != VK_SUCCESS) {
+            vkDestroySemaphore(device, imageAvailable, nullptr);
+            vkDestroySemaphore(device, renderFinished, nullptr);
+            throw std::runtime_error("failed to submit draw command buffer");
+        }
+        VkSwapchainKHR swapchains[] = { swapchain };
+
+        VkPresentInfoKHR presentInfo{};
+        presentInfo.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+        presentInfo.waitSemaphoreCount = 1;
+        presentInfo.pWaitSemaphores = signalSemaphores;
+        presentInfo.swapchainCount = 1;
+        presentInfo.pSwapchains = swapchains;
+        presentInfo.pImageIndices = &imageIndex;
+
+        result = vkQueuePresentKHR(presentQueue, &presentInfo);
+        if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR) {
+        }
+        else if (result != VK_SUCCESS) {
+            vkDestroySemaphore(device, imageAvailable, nullptr);
+            vkDestroySemaphore(device, renderFinished, nullptr);
+            throw std::runtime_error("failed to present swap chain image");
+        }
+
+        vkQueueWaitIdle(presentQueue);
+
+        vkDestroySemaphore(device, imageAvailable, nullptr);
+        vkDestroySemaphore(device, renderFinished, nullptr);
+
+        break;
+    }
+    case RenderAPI::MODERN_GL: {
+        break;
+    }
+    }
+}
 
 void APIRenderer::Poll() {
     glfwPollEvents();
@@ -202,6 +362,8 @@ bool APIRenderer::ShouldClose() const {
 }
 
 void APIRenderer::Shutdown() {
+    if (commandBuffer_) { commandBuffer_->Cleanup();delete commandBuffer_;commandBuffer_ = nullptr; }
+    if (commandPool_) {commandPool_->Cleanup();delete commandPool_;commandPool_ = nullptr;}
     if (buffer_) { buffer_->Cleanup(), delete buffer_; buffer_ = nullptr; }
     if (pipeline_) { pipeline_->Cleanup();    delete pipeline_;    pipeline_ = nullptr; }
     if (framebuffer_) { framebuffer_->Cleanup(); delete framebuffer_; framebuffer_ = nullptr; }

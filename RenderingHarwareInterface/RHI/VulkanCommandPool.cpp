@@ -4,23 +4,24 @@
 
 #include <stdexcept>
 
-void VulkanCommandPool::Create(IDevice* device, unsigned int queueFamilyIndex)
+void VulkanCommandPool::Create(IDevice* device)
 {
-    if (!device)
-        throw std::runtime_error("VulkanCommandPool::Create: device is null");
-
     device_ = static_cast<VulkanDevice*>(device);
 
     VkDevice vkDevice = device_->GetVkDevice();
+    VkPhysicalDevice physDevice = device_->GetVkPhysicalDevice();
+    QueueFamilyIndices indices = device_->FindQueueFamilies(physDevice);
 
     VkCommandPoolCreateInfo info{};
     info.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
     info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
-    info.queueFamilyIndex = queueFamilyIndex;
+    info.queueFamilyIndex = indices.graphicsFamily.value();
 
-    if (vkCreateCommandPool(vkDevice, &info, nullptr, &commandPool_) != VK_SUCCESS)
-        throw std::runtime_error("VulkanCommandPool: failed to create command pool");
+    if (vkCreateCommandPool(vkDevice, &info, nullptr, &commandPool_) != VK_SUCCESS) {
+        throw std::runtime_error("Failed to create command pool");
+    }
 }
+
 
 void VulkanCommandPool::Cleanup()
 {

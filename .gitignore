@@ -1,0 +1,113 @@
+# ============================
+# Visual Studio (C++ / .NET)
+# ============================
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Dd]ebug*/
+[Rr]elease*/
+x64/
+x86/
+ARM/
+ARM64/
+
+# VS generated files
+*.suo
+*.user
+*.userosscache
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.opendb
+
+# CMake cache (si jamais tu en utilises)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+
+# ============================
+# Visual Studio Project Files
+# ============================
+*.opensdf
+*.tlog
+*.idb
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.pch
+
+# ============================
+# Vulkan / SDK / Shader Cache
+# ============================
+*.spv
+*.shadercache
+*.vk_profiling_data
+*.log
+
+# ============================
+# Editor / OS files
+# ============================
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Mac / Linux
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ============================
+# Backup / Temp
+# ============================
+*.tmp
+*.temp
+*.bak
+*.old
+
+# ============================
+# Ignore all executables
+# ============================
+*.exe
+*.dll
+*.lib
+*.so
+*.dylib
+
+# ============================
+# Ignore shader binaries / build artifacts
+# ============================
+*.obj
+*.o
+
+# ============================
+# Vulkan SDK local installs
+# ============================
+/VulkanSDK/
+/ThirdParty/Vulkan/*
+
+# ============================
+# Your RHI project specifics
+# ============================
+RenderingHarwareInterface/x64/
+RenderingHardwareInterface/x64/
+ImplementationRHI/x64/
+
+# ============================
+# External libraries (GLFW, Volk, etc.)
+# ============================
+/LibGLFW/
+GLFW/include/
+/volk/
+volk.c
+volk.h
+
+# ============================
+# VS Code config (optional)
+# ============================
+.vscode/

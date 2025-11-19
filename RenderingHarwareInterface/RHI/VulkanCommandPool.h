@@ -9,7 +9,7 @@ public:
     VulkanCommandPool() = default;
     ~VulkanCommandPool() override = default;
 
-    void Create(IDevice* device, unsigned int queueFamilyIndex) override;
+    void Create(IDevice* device) override;
     void Cleanup() override;
 
     VkCommandPool GetVkCommandPool() const { return commandPool_; }

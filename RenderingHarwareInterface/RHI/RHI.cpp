@@ -26,11 +26,20 @@ void RHI_CreateRenderPass() {
 void RHI_CreateFramebuffers() {
     g_renderer.CreateFramebuffers();
 }
-void RHI_CreatePipeline(const PipelineConfig& cfg) {
-    g_renderer.CreatePipeline(cfg);
+void RHI_CreatePipeline(const PipelineConfig& config) {
+    g_renderer.CreatePipeline(config);
 }
 void RHI_CreateBuffer() {
     g_renderer.CreateBuffer();
+}
+void RHI_CreateCommandPool() {
+    g_renderer.CreateCommandPool();
+}
+void RHI_CreateCommandBuffers() { 
+    g_renderer.CreateCommandBuffers();
+}
+void RHI_DrawFrame() { 
+    g_renderer.DrawFrame();
 }
 
 void RHI_PollEvents() {

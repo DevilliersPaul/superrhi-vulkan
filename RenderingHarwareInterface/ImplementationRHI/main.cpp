@@ -20,9 +20,12 @@ int main() {
         config.enableBlending = true;
         RHI_CreatePipeline(config);
         RHI_CreateBuffer();
+        RHI_CreateCommandPool();
+        RHI_CreateCommandBuffers();
 
         while (!RHI_ShouldClose()) {
             RHI_PollEvents();
+            RHI_DrawFrame();
         }
         RHI_Shutdown();
     }

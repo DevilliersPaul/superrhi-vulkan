@@ -11,6 +11,8 @@ class IRenderPass;
 class IFramebuffer;
 class IPipeline;
 class IBuffer;
+class ICommandPool;    
+class ICommandBuffer;
 
 struct GLFWwindow;
 
@@ -29,6 +31,9 @@ public:
     void CreateFramebuffers();
     void CreatePipeline(const PipelineConfig& cfg);
     void CreateBuffer();
+    void CreateCommandPool();
+    void CreateCommandBuffers();
+    void DrawFrame();
 
     void Poll();
     bool ShouldClose() const;
@@ -48,4 +53,6 @@ private:
     IFramebuffer* framebuffer_ = nullptr;
     IPipeline* pipeline_ = nullptr;
     IBuffer* buffer_ = nullptr;
+    ICommandPool* commandPool_ = nullptr;
+    ICommandBuffer* commandBuffer_ = nullptr;
 };

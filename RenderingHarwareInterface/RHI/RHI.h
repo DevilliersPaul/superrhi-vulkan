@@ -17,6 +17,9 @@ void RHI_CreateRenderPass();
 void RHI_CreateFramebuffers();
 void RHI_CreatePipeline(const PipelineConfig& cfg);
 void RHI_CreateBuffer();
+void RHI_CreateCommandPool();
+void RHI_CreateCommandBuffers();
+void RHI_DrawFrame();
 
 void RHI_PollEvents();
 bool RHI_ShouldClose();

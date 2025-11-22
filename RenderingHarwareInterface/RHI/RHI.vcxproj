@@ -102,7 +102,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\VulkanSDK\1.4.313.2\Include;..\..\Lib\Volk;C:\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\Lib\GLFW\include;C:\glfw-3.4.bin.WIN64\glfw-3.4.bin.WIN64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\VulkanSDK\1.4.313.2\Include;..\..\Lib\Volk;C:\Isart\2025_gp_2029_gp_2029_initiation_api_graphique_moderne-gp2_devilliers_paul\Lib\GLFW\include;C:\glfw-3.4.bin.WIN64\glfw-3.4.bin.WIN64\include;$(SolutionDir)Lib\glm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PrecompiledHeaderFile>VK_NO_PROTOTYPES;</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -160,6 +160,7 @@
     <ClInclude Include="ISwapChain.h" />
     <ClInclude Include="PipelineConfig.h" />
     <ClInclude Include="RHI.h" />
+    <ClInclude Include="VertexTypes.h" />
     <ClInclude Include="VulkanCommandBuffer.h" />
     <ClInclude Include="VulkanCommandPool.h" />
     <ClInclude Include="VulkanFramebuffer.h" />

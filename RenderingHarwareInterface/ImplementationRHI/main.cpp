@@ -19,7 +19,12 @@ int main() {
         config.frontFace = FrontFace::Clockwise;
         config.enableBlending = true;
         RHI_CreatePipeline(config);
-        RHI_CreateBuffer();
+        Vertex2DColor triangle[] = {
+           {{ 0.0f, -0.5f }, { 1.0f, 0.0f, 0.0f }},
+           {{ 0.5f,  0.5f }, { 0.0f, 1.0f, 0.0f }},
+           {{-0.5f,  0.5f }, { 0.0f, 0.0f, 1.0f }},
+        };
+        RHI_CreateVertexBuffer(triangle, 3);
         RHI_CreateCommandPool();
         RHI_CreateCommandBuffers();
 

@@ -20,7 +20,8 @@ public:
                         VulkanFramebuffer* framebuffer,
                         VulkanPipeline* pipeline,
                         VulkanBuffer* vertexBuffer,
-                        VulkanCommandPool* commandPool);
+                        VulkanCommandPool* commandPool,
+                        std::uint32_t vertexCount);
 
     ~VulkanCommandBuffer() override = default;
 
@@ -39,6 +40,7 @@ private:
     VulkanPipeline* pipeline_ = nullptr;
     VulkanBuffer* vertexBuffer_ = nullptr;
     VulkanCommandPool* commandPool_ = nullptr;
+    std::uint32_t vertexCount_ = 0;
 
     std::vector<VkCommandBuffer> buffers_;
 };

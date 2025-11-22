@@ -11,14 +11,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="VulkanInstance.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClCompile>
     <ClCompile Include="VulkanInstance.cpp">
       <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="VulkanSurface.h">
-      <Filter>Fichiers d%27en-tête</Filter>
     </ClCompile>
     <ClCompile Include="VulkanSurface.cpp">
       <Filter>Fichiers sources</Filter>
@@ -28,9 +22,6 @@
     </ClCompile>
     <ClCompile Include="..\..\Lib\Volk\volk.c">
       <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="VulkanDevice.h">
-      <Filter>Fichiers d%27en-tête</Filter>
     </ClCompile>
     <ClCompile Include="VulkanDevice.cpp">
       <Filter>Fichiers sources</Filter>
@@ -49,9 +40,6 @@
     </ClCompile>
     <ClCompile Include="RHI.cpp">
       <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="VulkanBuffer.h">
-      <Filter>Fichiers d%27en-tête</Filter>
     </ClCompile>
     <ClCompile Include="VulkanBuffer.cpp">
       <Filter>Fichiers sources</Filter>
@@ -119,6 +107,9 @@
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="VulkanCommandBuffer.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="VertexTypes.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>

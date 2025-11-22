@@ -29,8 +29,8 @@ void RHI_CreateFramebuffers() {
 void RHI_CreatePipeline(const PipelineConfig& config) {
     g_renderer.CreatePipeline(config);
 }
-void RHI_CreateBuffer() {
-    g_renderer.CreateBuffer();
+void RHI_CreateVertexBuffer(const Vertex2DColor* vertices,std::uint32_t vertexCount) {
+    g_renderer.CreateVertexBuffer(vertices, vertexCount);
 }
 void RHI_CreateCommandPool() {
     g_renderer.CreateCommandPool();

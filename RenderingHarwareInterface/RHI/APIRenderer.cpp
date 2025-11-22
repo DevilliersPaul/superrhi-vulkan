@@ -33,6 +33,7 @@
 #include <glm/glm.hpp>
 
 
+
 APIRenderer::~APIRenderer() {
     Shutdown();
 }
@@ -170,30 +171,23 @@ void APIRenderer::CreatePipeline(const PipelineConfig& cfg) {
     }
 }
 
-void APIRenderer::CreateBuffer() {
+void APIRenderer::CreateVertexBuffer(const Vertex2DColor* vertices,
+    std::uint32_t vertexCount)
+{
+    vertexCount_ = vertexCount;
+
     switch (api_) {
     case RenderAPI::VULKAN: {
-        struct Vertex {
-            glm::vec2 pos;
-            glm::vec3 color;
-        };
+        auto* vkDevice = static_cast<VulkanDevice*>(device_);
 
-        const Vertex vertices[] = {
-            {{ 0.0f, -0.5f }, { 1.0f, 0.0f, 0.0f }},
-            {{ 0.5f,  0.5f }, { 0.0f, 1.0f, 0.0f }},
-            {{-0.5f,  0.5f }, { 0.0f, 0.0f, 1.0f }},
-        };
-
-        const uint32_t dataSize = sizeof(vertices);
-
-        buffer_ = new VulkanBuffer();
-        buffer_->CreateVertexBuffer(device_,vertices,dataSize);
-
-        std::cout << "[RHI] Vulkan vertex buffer created\n";
+        auto* vkBuffer = new VulkanBuffer();
+        vkBuffer->CreateVertexBuffer(vkDevice,vertices,vertexCount * sizeof(Vertex2DColor));
+         buffer_ = vkBuffer;
+         std::cout << "[RHI] Vulkan vertex buffer created ("
+            << vertexCount_ << " vertices)\n";
         break;
     }
     case RenderAPI::MODERN_GL: {
-      
         break;
     }
     }
@@ -217,10 +211,6 @@ void APIRenderer::CreateCommandBuffers() {
     if (api_ != RenderAPI::VULKAN)
         return;
 
-    if (!device_ || !swapchain_ || !renderPass_ || !framebuffer_ || !pipeline_ || !buffer_ || !commandPool_) {
-        throw std::runtime_error("CreateCommandBuffers: missing resources");
-    }
-
     auto* vkDevice = static_cast<VulkanDevice*>(device_);
     auto* vkSwapchain = static_cast<VulkanSwapchain*>(swapchain_);
     auto* vkRenderPass = static_cast<VulkanRenderPass*>(renderPass_);
@@ -229,6 +219,9 @@ void APIRenderer::CreateCommandBuffers() {
     auto* vkBuffer = static_cast<VulkanBuffer*>(buffer_);
     auto* vkCommandPool = static_cast<VulkanCommandPool*>(commandPool_);
 
+    const uint32_t imageCount =
+        static_cast<uint32_t>(vkSwapchain->GetImageViews().size());
+
     auto* vkCmdBuffer = new VulkanCommandBuffer(
         vkDevice,
         vkSwapchain,
@@ -236,16 +229,15 @@ void APIRenderer::CreateCommandBuffers() {
         vkFramebuffer,
         vkPipeline,
         vkBuffer,
-        vkCommandPool
+        vkCommandPool,
+        vertexCount_          
     );
 
-    uint32_t imageCount = (uint32_t)vkSwapchain->GetImageViews().size();
-
     vkCmdBuffer->Allocate(imageCount);
-
     commandBuffer_ = vkCmdBuffer;
 
-    std::cout << "[RHI] Vulkan command buffers created (" << imageCount << " buffers)\n";
+    std::cout << "[RHI] Vulkan command buffers created ("
+        << imageCount << " buffers)\n";
 }
 
 

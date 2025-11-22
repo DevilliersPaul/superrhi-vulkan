@@ -17,8 +17,8 @@ VulkanCommandBuffer::VulkanCommandBuffer(
     VulkanFramebuffer* framebuffer,
     VulkanPipeline* pipeline,
     VulkanBuffer* vertexBuffer,
-    VulkanCommandPool* commandPool
-)
+    VulkanCommandPool* commandPool,
+    std::uint32_t vertexCount)
     : device_(device)
     , swapchain_(swapchain)
     , renderPass_(renderPass)
@@ -26,6 +26,7 @@ VulkanCommandBuffer::VulkanCommandBuffer(
     , pipeline_(pipeline)
     , vertexBuffer_(vertexBuffer)
     , commandPool_(commandPool)
+    , vertexCount_(vertexCount)
 {
 }
 
@@ -121,7 +122,8 @@ void VulkanCommandBuffer::Record(std::uint32_t imageIndex)
     vkCmdBindVertexBuffers(cmd, 0, 1, &vb, offsets);
 
     //Draw
-    vkCmdDraw(cmd, 3, 1, 0, 0);
+    vkCmdDraw(cmd, vertexCount_, 1, 0, 0);
+
 
     vkCmdEndRenderPass(cmd);
 

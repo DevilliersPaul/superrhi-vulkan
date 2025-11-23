@@ -41,6 +41,9 @@ void RHI_CreateCommandBuffers() {
 void RHI_DrawFrame() { 
     g_renderer.DrawFrame();
 }
+void RHI_CreateUniformBuffer() {
+    g_renderer.CreateUniformBuffer();
+}
 
 void RHI_PollEvents() {
     g_renderer.Poll();

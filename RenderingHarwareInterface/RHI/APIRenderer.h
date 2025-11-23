@@ -1,7 +1,8 @@
 
 #pragma once
 
-#include "RHI.h"          
+#include "RHI.h"  
+#include "MVP.h"
 
 class IInstance;
 class ISurface;
@@ -33,6 +34,7 @@ public:
     void CreateVertexBuffer(const Vertex2DColor* vertices,std::uint32_t vertexCount);
     void CreateCommandPool();
     void CreateCommandBuffers();
+    void CreateUniformBuffer();
     void DrawFrame();
 
     void Poll();
@@ -56,4 +58,6 @@ private:
     ICommandPool* commandPool_ = nullptr;
     ICommandBuffer* commandBuffer_ = nullptr;
     std::uint32_t vertexCount_ = 0;
+    IBuffer* uniformBuffer_ = nullptr;
+    MVP mvp_{};
 }; 

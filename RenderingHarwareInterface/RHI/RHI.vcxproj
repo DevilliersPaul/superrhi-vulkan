@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -158,9 +158,11 @@
     <ClInclude Include="IRenderPass.h" />
     <ClInclude Include="ISurface.h" />
     <ClInclude Include="ISwapChain.h" />
+    <ClInclude Include="MVP.h" />
     <ClInclude Include="PipelineConfig.h" />
     <ClInclude Include="RHI.h" />
     <ClInclude Include="VertexTypes.h" />
+    <ClInclude Include="VulkanBuffer.h" />
     <ClInclude Include="VulkanCommandBuffer.h" />
     <ClInclude Include="VulkanCommandPool.h" />
     <ClInclude Include="VulkanFramebuffer.h" />

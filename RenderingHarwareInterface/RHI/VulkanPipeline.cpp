@@ -5,8 +5,8 @@
 #include <array>
 
 struct Vertex {
-    float pos[2];  
-    float color[3]; 
+    float pos[3];
+    float color[3];
 
     static VkVertexInputBindingDescription GetBindingDescription() {
         VkVertexInputBindingDescription binding{};
@@ -21,7 +21,7 @@ struct Vertex {
 
         attrs[0].binding = 0;
         attrs[0].location = 0;
-        attrs[0].format = VK_FORMAT_R32G32_SFLOAT;
+        attrs[0].format = VK_FORMAT_R32G32B32_SFLOAT;
         attrs[0].offset = offsetof(Vertex, pos);
 
         attrs[1].binding = 0;
@@ -64,10 +64,10 @@ VkShaderModule VulkanPipeline::CreateShaderModule(const std::vector<char>& code)
 }
 
 void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
-    config_ = config; 
+    config_ = config;
 
-    VkDevice    device = device_->GetVkDevice();
-    VkExtent2D  extent = swapchain_->GetExtent();
+    VkDevice device = device_->GetVkDevice();
+    VkExtent2D extent = swapchain_->GetExtent();
     VkRenderPass renderPass = renderPass_->GetVkRenderPass();
 
     auto vertCode = ReadFile("shaders/vert.spv");
@@ -115,7 +115,6 @@ void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
     inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
     inputAssembly.primitiveRestartEnable = VK_FALSE;
 
-
     VkViewport viewport{};
     viewport.x = 0.0f;
     viewport.y = 0.0f;
@@ -135,7 +134,6 @@ void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
     viewportState.scissorCount = 1;
     viewportState.pScissors = &scissor;
 
- 
     VkPipelineRasterizationStateCreateInfo raster{};
     raster.sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
     raster.depthClampEnable = VK_FALSE;
@@ -204,14 +202,39 @@ void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
     colorBlend.attachmentCount = 1;
     colorBlend.pAttachments = &colorAttach;
 
-    VkPipelineLayoutCreateInfo layoutInfo{};
-    layoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
-    layoutInfo.setLayoutCount = 0;
-    layoutInfo.pSetLayouts = nullptr;
-    layoutInfo.pushConstantRangeCount = 0;
-    layoutInfo.pPushConstantRanges = nullptr;
+    VkDescriptorSetLayoutBinding uboLayoutBinding{};
+    uboLayoutBinding.binding = 0;
+    uboLayoutBinding.descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+    uboLayoutBinding.descriptorCount = 1;
+    uboLayoutBinding.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
+    uboLayoutBinding.pImmutableSamplers = nullptr;
 
-    if (vkCreatePipelineLayout(device, &layoutInfo, nullptr, &pipelineLayout_) != VK_SUCCESS) {
+    VkDescriptorSetLayoutCreateInfo layoutInfo{};
+    layoutInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO;
+    layoutInfo.bindingCount = 1;
+    layoutInfo.pBindings = &uboLayoutBinding;
+
+    if (vkCreateDescriptorSetLayout(device,
+        &layoutInfo,
+        nullptr,
+        &descriptorSetLayout_) != VK_SUCCESS)
+    {
+        vkDestroyShaderModule(device, fragModule, nullptr);
+        vkDestroyShaderModule(device, vertModule, nullptr);
+        throw std::runtime_error("failed to create descriptor set layout");
+    }
+
+    VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
+    pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
+    pipelineLayoutInfo.setLayoutCount = 1;
+    pipelineLayoutInfo.pSetLayouts = &descriptorSetLayout_;
+    pipelineLayoutInfo.pushConstantRangeCount = 0;
+    pipelineLayoutInfo.pPushConstantRanges = nullptr;
+
+    if (vkCreatePipelineLayout(device, &pipelineLayoutInfo, nullptr, &pipelineLayout_) != VK_SUCCESS) {
+        vkDestroyDescriptorSetLayout(device, descriptorSetLayout_, nullptr);
+        descriptorSetLayout_ = VK_NULL_HANDLE;
+
         vkDestroyShaderModule(device, fragModule, nullptr);
         vkDestroyShaderModule(device, vertModule, nullptr);
         throw std::runtime_error("failed to create pipeline layout");
@@ -239,6 +262,9 @@ void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
         vkDestroyPipelineLayout(device, pipelineLayout_, nullptr);
         pipelineLayout_ = VK_NULL_HANDLE;
 
+        vkDestroyDescriptorSetLayout(device, descriptorSetLayout_, nullptr);
+        descriptorSetLayout_ = VK_NULL_HANDLE;
+
         vkDestroyShaderModule(device, fragModule, nullptr);
         vkDestroyShaderModule(device, vertModule, nullptr);
 
@@ -249,8 +275,74 @@ void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
     vkDestroyShaderModule(device, vertModule, nullptr);
 }
 
+void VulkanPipeline::CreateDescriptorPool(uint32_t maxSets) {
+    VkDevice device = device_->GetVkDevice();
+
+    VkDescriptorPoolSize poolSize{};
+    poolSize.type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+    poolSize.descriptorCount = maxSets;
+
+    VkDescriptorPoolCreateInfo poolInfo{};
+    poolInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
+    poolInfo.poolSizeCount = 1;
+    poolInfo.pPoolSizes = &poolSize;
+    poolInfo.maxSets = maxSets;
+
+    if (vkCreateDescriptorPool(device, &poolInfo, nullptr, &descriptorPool_) != VK_SUCCESS) {
+        throw std::runtime_error("failed to create descriptor pool");
+    }
+}
+
+void VulkanPipeline::CreateDescriptorSets(uint32_t imageCount, VkBuffer uniformBuffer, VkDeviceSize range) {
+    VkDevice device = device_->GetVkDevice();
+
+    std::vector<VkDescriptorSetLayout> layouts(imageCount, descriptorSetLayout_);
+
+    VkDescriptorSetAllocateInfo allocInfo{};
+    allocInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO;
+    allocInfo.descriptorPool = descriptorPool_;
+    allocInfo.descriptorSetCount = imageCount;
+    allocInfo.pSetLayouts = layouts.data();
+
+    descriptorSets_.resize(imageCount);
+    if (vkAllocateDescriptorSets(device, &allocInfo, descriptorSets_.data()) != VK_SUCCESS) {
+        throw std::runtime_error("failed to allocate descriptor sets");
+    }
+
+    std::vector<VkDescriptorBufferInfo> bufferInfos(imageCount);
+    std::vector<VkWriteDescriptorSet> writes(imageCount);
+
+    for (uint32_t i = 0; i < imageCount; ++i) {
+        bufferInfos[i].buffer = uniformBuffer;
+        bufferInfos[i].offset = 0;
+        bufferInfos[i].range = range;
+
+        writes[i].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+        writes[i].dstSet = descriptorSets_[i];
+        writes[i].dstBinding = 0;
+        writes[i].dstArrayElement = 0;
+        writes[i].descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+        writes[i].descriptorCount = 1;
+        writes[i].pBufferInfo = &bufferInfos[i];
+        writes[i].pImageInfo = nullptr;
+        writes[i].pTexelBufferView = nullptr;
+    }
+
+    vkUpdateDescriptorSets(device, static_cast<uint32_t>(writes.size()), writes.data(), 0, nullptr);
+}
+
+
 void VulkanPipeline::Cleanup() {
     VkDevice device = device_->GetVkDevice();
+
+    if (!descriptorSets_.empty()) {
+        descriptorSets_.clear();
+    }
+
+    if (descriptorPool_ != VK_NULL_HANDLE) {
+        vkDestroyDescriptorPool(device, descriptorPool_, nullptr);
+        descriptorPool_ = VK_NULL_HANDLE;
+    }
 
     if (graphicsPipeline_ != VK_NULL_HANDLE) {
         vkDestroyPipeline(device, graphicsPipeline_, nullptr);
@@ -261,4 +353,10 @@ void VulkanPipeline::Cleanup() {
         vkDestroyPipelineLayout(device, pipelineLayout_, nullptr);
         pipelineLayout_ = VK_NULL_HANDLE;
     }
+
+    if (descriptorSetLayout_ != VK_NULL_HANDLE) {
+        vkDestroyDescriptorSetLayout(device, descriptorSetLayout_, nullptr);
+        descriptorSetLayout_ = VK_NULL_HANDLE;
+    }
 }
+

@@ -14,17 +14,62 @@ int main() {
         RHI_CreateRenderPass();
         RHI_CreateFramebuffers();
         PipelineConfig config;
-        config.cullMode = CullMode::Back;
+        config.cullMode = CullMode::None;
         config.polygonMode = PolygonMode::Fill;
-        config.frontFace = FrontFace::Clockwise;
-        config.enableBlending = true;
+        config.frontFace = FrontFace::CounterClockwise;
+        config.enableBlending = false;
         RHI_CreatePipeline(config);
-        Vertex2DColor triangle[] = {
-           {{ 0.0f, -0.5f }, { 1.0f, 0.0f, 0.0f }},
-           {{ 0.5f,  0.5f }, { 0.0f, 1.0f, 0.0f }},
-           {{-0.5f,  0.5f }, { 0.0f, 0.0f, 1.0f }},
+        Vertex2DColor cubeVertices[] = {
+            // Face front
+            { {-0.5f, -0.5f,  0.5f}, {1.0f, 0.0f, 0.0f} },
+            { { 0.5f, -0.5f,  0.5f}, {1.0f, 0.0f, 0.0f} },
+            { { 0.5f,  0.5f,  0.5f}, {1.0f, 0.0f, 0.0f} },
+            { { 0.5f,  0.5f,  0.5f}, {1.0f, 0.0f, 0.0f} },
+            { {-0.5f,  0.5f,  0.5f}, {1.0f, 0.0f, 0.0f} },
+            { {-0.5f, -0.5f,  0.5f}, {1.0f, 0.0f, 0.0f} },
+
+            // Face back
+            { {-0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 0.0f} },
+            { { 0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 0.0f} },
+            { { 0.5f,  0.5f, -0.5f}, {0.0f, 1.0f, 0.0f} },
+            { { 0.5f,  0.5f, -0.5f}, {0.0f, 1.0f, 0.0f} },
+            { {-0.5f,  0.5f, -0.5f}, {0.0f, 1.0f, 0.0f} },
+            { {-0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 0.0f} },
+
+            // Face left
+            { {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f, 1.0f} },
+            { {-0.5f, -0.5f,  0.5f}, {0.0f, 0.0f, 1.0f} },
+            { {-0.5f,  0.5f,  0.5f}, {0.0f, 0.0f, 1.0f} },
+            { {-0.5f,  0.5f,  0.5f}, {0.0f, 0.0f, 1.0f} },
+            { {-0.5f,  0.5f, -0.5f}, {0.0f, 0.0f, 1.0f} },
+            { {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f, 1.0f} },
+
+            // Face right
+            { { 0.5f, -0.5f, -0.5f}, {1.0f, 1.0f, 0.0f} },
+            { { 0.5f, -0.5f,  0.5f}, {1.0f, 1.0f, 0.0f} },
+            { { 0.5f,  0.5f,  0.5f}, {1.0f, 1.0f, 0.0f} },
+            { { 0.5f,  0.5f,  0.5f}, {1.0f, 1.0f, 0.0f} },
+            { { 0.5f,  0.5f, -0.5f}, {1.0f, 1.0f, 0.0f} },
+            { { 0.5f, -0.5f, -0.5f}, {1.0f, 1.0f, 0.0f} },
+
+            // Face up
+            { {-0.5f,  0.5f, -0.5f}, {1.0f, 0.0f, 1.0f} },
+            { { 0.5f,  0.5f, -0.5f}, {1.0f, 0.0f, 1.0f} },
+            { { 0.5f,  0.5f,  0.5f}, {1.0f, 0.0f, 1.0f} },
+            { { 0.5f,  0.5f,  0.5f}, {1.0f, 0.0f, 1.0f} },
+            { {-0.5f,  0.5f,  0.5f}, {1.0f, 0.0f, 1.0f} },
+            { {-0.5f,  0.5f, -0.5f}, {1.0f, 0.0f, 1.0f} },
+
+            // Face down
+            { {-0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 1.0f} },
+            { { 0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 1.0f} },
+            { { 0.5f, -0.5f,  0.5f}, {0.0f, 1.0f, 1.0f} },
+            { { 0.5f, -0.5f,  0.5f}, {0.0f, 1.0f, 1.0f} },
+            { {-0.5f, -0.5f,  0.5f}, {0.0f, 1.0f, 1.0f} },
+            { {-0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 1.0f} },
         };
-        RHI_CreateVertexBuffer(triangle, 3);
+        RHI_CreateVertexBuffer(cubeVertices,static_cast<std::uint32_t>(std::size(cubeVertices)));
+        RHI_CreateUniformBuffer();
         RHI_CreateCommandPool();
         RHI_CreateCommandBuffers();
 

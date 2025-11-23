@@ -89,9 +89,8 @@ void VulkanCommandBuffer::Record(std::uint32_t imageIndex)
     rpInfo.clearValueCount = 1;
     rpInfo.pClearValues = &clear;
 
-    vkCmdBeginRenderPass(cmd, &rpInfo, VK_SUBPASS_CONTENTS_INLINE);;
+    vkCmdBeginRenderPass(cmd, &rpInfo, VK_SUBPASS_CONTENTS_INLINE);
 
-    //Viewport
     VkExtent2D extent = swapchain_->GetExtent();
 
     VkViewport viewport{};
@@ -103,27 +102,28 @@ void VulkanCommandBuffer::Record(std::uint32_t imageIndex)
     viewport.maxDepth = 1.0f;
     vkCmdSetViewport(cmd, 0, 1, &viewport);
 
-    //Scissor dynamique
     VkRect2D scissor{};
     scissor.offset = { 0, 0 };
     scissor.extent = extent;
     vkCmdSetScissor(cmd, 0, 1, &scissor);
 
-    //Pipeline
     vkCmdBindPipeline(
         cmd,
         VK_PIPELINE_BIND_POINT_GRAPHICS,
         pipeline_->GetVkPipeline()
     );
 
-    //Vertex buffer
     VkBuffer vb = vertexBuffer_->GetBuffer();
     VkDeviceSize offsets[] = { 0 };
     vkCmdBindVertexBuffers(cmd, 0, 1, &vb, offsets);
 
-    //Draw
-    vkCmdDraw(cmd, vertexCount_, 1, 0, 0);
+    VkDescriptorSet set = pipeline_->GetDescriptorSet(imageIndex);
+    VkPipelineLayout layout = pipeline_->GetPipelineLayout();
 
+    vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,
+                            layout,0,1,&set,0,nullptr);
+
+    vkCmdDraw(cmd, vertexCount_, 1, 0, 0);
 
     vkCmdEndRenderPass(cmd);
 
@@ -131,6 +131,7 @@ void VulkanCommandBuffer::Record(std::uint32_t imageIndex)
         throw std::runtime_error("VulkanCommandBuffer: failed to record command buffer");
     }
 }
+
 
 void VulkanCommandBuffer::Cleanup()
 {

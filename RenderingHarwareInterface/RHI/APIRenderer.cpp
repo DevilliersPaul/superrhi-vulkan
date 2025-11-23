@@ -23,6 +23,7 @@
 #include "VulkanBuffer.h"
 #include "VulkanCommandPool.h"
 #include "VulkanCommandBuffer.h"
+#include "MVP.h"
 
 
 #define GLFW_INCLUDE_NONE
@@ -31,6 +32,8 @@
 #include <stdexcept>
 #include <iostream>
 #include <glm/glm.hpp>
+#include <cstring>
+
 
 
 
@@ -170,6 +173,20 @@ void APIRenderer::CreatePipeline(const PipelineConfig& cfg) {
     }
     }
 }
+void APIRenderer::CreateUniformBuffer()
+{
+    if (api_ != RenderAPI::VULKAN)
+        return;
+
+    auto* vkDevice = static_cast<VulkanDevice*>(device_);
+
+    auto* vkUniform = new VulkanBuffer();
+    vkUniform->CreateUniformBuffer(vkDevice, sizeof(MVP));
+    uniformBuffer_ = vkUniform;
+
+    std::cout << "[RHI] Vulkan uniforme buffer (MVP) created\n";
+}
+
 
 void APIRenderer::CreateVertexBuffer(const Vertex2DColor* vertices,
     std::uint32_t vertexCount)
@@ -218,9 +235,13 @@ void APIRenderer::CreateCommandBuffers() {
     auto* vkPipeline = static_cast<VulkanPipeline*>(pipeline_);
     auto* vkBuffer = static_cast<VulkanBuffer*>(buffer_);
     auto* vkCommandPool = static_cast<VulkanCommandPool*>(commandPool_);
+    auto* vkUniform = static_cast<VulkanBuffer*>(uniformBuffer_);
 
     const uint32_t imageCount =
         static_cast<uint32_t>(vkSwapchain->GetImageViews().size());
+
+    vkPipeline->CreateDescriptorPool(imageCount);
+    vkPipeline->CreateDescriptorSets(imageCount, vkUniform->GetBuffer(), sizeof(MVP));
 
     auto* vkCmdBuffer = new VulkanCommandBuffer(
         vkDevice,
@@ -230,7 +251,7 @@ void APIRenderer::CreateCommandBuffers() {
         vkPipeline,
         vkBuffer,
         vkCommandPool,
-        vertexCount_          
+        vertexCount_
     );
 
     vkCmdBuffer->Allocate(imageCount);
@@ -241,15 +262,34 @@ void APIRenderer::CreateCommandBuffers() {
 }
 
 
+
+
 void APIRenderer::DrawFrame() {
     switch (api_) {
     case RenderAPI::VULKAN: {
-        if (!device_ || !swapchain_ || !commandBuffer_)
-            return;
-
         auto* vkDevice = static_cast<VulkanDevice*>(device_);
         auto* vkSwapchain = static_cast<VulkanSwapchain*>(swapchain_);
         auto* vkCmdBuffer = static_cast<VulkanCommandBuffer*>(commandBuffer_);
+        auto* vkUniform = static_cast<VulkanBuffer*>(uniformBuffer_);
+
+        static float angle = 0.0f;
+        angle += 0.001f; 
+        mvp_.model = glm::rotate(glm::mat4(1.0f), angle, glm::vec3(1.0f, 1.0f, 0.0f));
+        mvp_.view = glm::lookAt(
+            glm::vec3(0.0f, 0.0f, 2.0f),  // pos cam
+            glm::vec3(0.0f, 0.0f, 0.0f),  // target
+            glm::vec3(0.0f, 1.0f, 0.0f)   // up
+        );
+        float aspect = static_cast<float>(vkSwapchain->GetExtent().width) /
+            static_cast<float>(vkSwapchain->GetExtent().height);
+
+        mvp_.proj = glm::perspective(glm::radians(60.0f), aspect, 0.1f, 10.0f);
+        mvp_.proj[1][1] *= -1.0f; 
+
+        void* data = vkUniform->Map();
+        std::memcpy(data, &mvp_, sizeof(MVP));
+        vkUniform->Unmap();
+
 
         VkDevice        device = vkDevice->GetVkDevice();
         VkSwapchainKHR  swapchain = vkSwapchain->GetVkSwapchain();

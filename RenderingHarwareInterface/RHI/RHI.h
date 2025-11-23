@@ -21,6 +21,7 @@ void RHI_CreateVertexBuffer(const Vertex2DColor* vertices,std::uint32_t vertexCo
 void RHI_CreateCommandPool();
 void RHI_CreateCommandBuffers();
 void RHI_DrawFrame();
+void RHI_CreateUniformBuffer();
 
 void RHI_PollEvents();
 bool RHI_ShouldClose();

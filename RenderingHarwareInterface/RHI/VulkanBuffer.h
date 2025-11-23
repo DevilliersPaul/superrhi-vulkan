@@ -1,24 +1,27 @@
 #pragma once
+
 #include "IBuffer.h"
-#include <volk.h>
+#include "VulkanDevice.h"
+#include <vulkan/vulkan.h>
 
-
-class VulkanDevice;
-class VulkanBuffer final : public IBuffer {
+class VulkanBuffer : public IBuffer {
 public:
-	VulkanBuffer() = default;
-	~VulkanBuffer() override = default;
+    VulkanBuffer() = default;
+    ~VulkanBuffer() override = default;
 
-	void CreateVertexBuffer(IDevice* device, const void* vertexData, uint32_t dataSize)override;
-	void Cleanup()override;
+    void CreateVertexBuffer(VulkanDevice* device,const Vertex2DColor* data,std::size_t size) override;
 
-	VkBuffer GetBuffer() const { return buffer_; }
+    void CreateUniformBuffer(VulkanDevice* device, VkDeviceSize size);
+
+    void* Map();
+    void Unmap();
+
+    VkBuffer GetBuffer() const { return buffer_; }
+    void Cleanup() override;
 
 private:
-	VulkanDevice* device_ = nullptr;
-	VkBuffer buffer_ = VK_NULL_HANDLE;
-	VkDeviceMemory memory_ = VK_NULL_HANDLE;
-
-	uint32_t FindMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties);
-
+    VulkanDevice* device_ = nullptr;
+    VkBuffer buffer_ = VK_NULL_HANDLE;
+    VkDeviceMemory memory_ = VK_NULL_HANDLE;
+    VkDeviceSize size_ = 0;
 };

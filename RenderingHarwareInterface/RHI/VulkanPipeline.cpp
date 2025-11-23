@@ -240,6 +240,14 @@ void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
         throw std::runtime_error("failed to create pipeline layout");
     }
 
+    VkPipelineDepthStencilStateCreateInfo depth{};
+    depth.sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
+    depth.depthTestEnable = VK_TRUE;
+    depth.depthWriteEnable = VK_TRUE;
+    depth.depthCompareOp = VK_COMPARE_OP_LESS;
+    depth.depthBoundsTestEnable = VK_FALSE;
+    depth.stencilTestEnable = VK_FALSE;
+
     VkGraphicsPipelineCreateInfo gp{};
     gp.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO;
     gp.stageCount = 2;
@@ -249,7 +257,7 @@ void VulkanPipeline::CreateGraphics(const PipelineConfig& config) {
     gp.pViewportState = &viewportState;
     gp.pRasterizationState = &raster;
     gp.pMultisampleState = &multisample;
-    gp.pDepthStencilState = nullptr;
+    gp.pDepthStencilState = &depth;
     gp.pColorBlendState = &colorBlend;
     gp.pDynamicState = &dynamicInfo;
     gp.layout = pipelineLayout_;
@@ -331,7 +339,6 @@ void VulkanPipeline::CreateDescriptorSets(uint32_t imageCount, VkBuffer uniformB
     vkUpdateDescriptorSets(device, static_cast<uint32_t>(writes.size()), writes.data(), 0, nullptr);
 }
 
-
 void VulkanPipeline::Cleanup() {
     VkDevice device = device_->GetVkDevice();
 
@@ -359,4 +366,3 @@ void VulkanPipeline::Cleanup() {
         descriptorSetLayout_ = VK_NULL_HANDLE;
     }
 }
-

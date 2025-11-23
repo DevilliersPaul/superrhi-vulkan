@@ -31,4 +31,8 @@ private:
     VulkanRenderPass* renderPass_ = nullptr;
 
     std::vector<VkFramebuffer> framebuffers_;
+    std::vector<VkImage> depthImages_;
+    std::vector<VkDeviceMemory> depthMemories_;
+    std::vector<VkImageView> depthImageViews_;
+
 };

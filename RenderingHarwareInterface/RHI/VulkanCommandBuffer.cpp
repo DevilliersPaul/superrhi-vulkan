@@ -9,6 +9,8 @@
 #include "VulkanCommandPool.h"
 
 #include <stdexcept>
+#include <array>
+
 
 VulkanCommandBuffer::VulkanCommandBuffer(
     VulkanDevice* device,
@@ -84,10 +86,12 @@ void VulkanCommandBuffer::Record(std::uint32_t imageIndex)
     rpInfo.renderArea.offset = { 0, 0 };
     rpInfo.renderArea.extent = swapchain_->GetExtent();
 
-    VkClearValue clear{};
-    clear.color = { {0.0f, 0.0f, 0.0f, 1.0f} };
-    rpInfo.clearValueCount = 1;
-    rpInfo.pClearValues = &clear;
+    std::array<VkClearValue, 2> clears{};
+    clears[0].color = { {0.0f, 0.0f, 0.0f, 1.0f} };
+    clears[1].depthStencil = { 1.0f, 0 };
+    rpInfo.clearValueCount = 2;
+    rpInfo.pClearValues = clears.data();
+
 
     vkCmdBeginRenderPass(cmd, &rpInfo, VK_SUBPASS_CONTENTS_INLINE);
 

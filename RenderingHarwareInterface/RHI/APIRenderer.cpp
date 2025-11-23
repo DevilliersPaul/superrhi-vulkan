@@ -392,6 +392,106 @@ void APIRenderer::Poll() {
 bool APIRenderer::ShouldClose() const {
     return window_ && glfwWindowShouldClose(window_);
 }
+void APIRenderer::DestroyCommandBuffers() {
+    if (commandBuffer_) {
+        commandBuffer_->Cleanup();
+        delete commandBuffer_;
+        commandBuffer_ = nullptr;
+        std::cout << "[RHI] Command buffers destroyed\n";
+    }
+}
+
+void APIRenderer::DestroyCommandPool() {
+    if (commandPool_) {
+        commandPool_->Cleanup();
+        delete commandPool_;
+        commandPool_ = nullptr;
+        std::cout << "[RHI] Command pool destroyed\n";}
+}
+
+void APIRenderer::DestroyVertexBuffer() 
+{
+    if (buffer_) {
+        buffer_->Cleanup();
+        delete buffer_;
+        buffer_ = nullptr;
+        std::cout << "[RHI] Vertex buffer destroyed\n";
+    }
+}
+
+void APIRenderer::DestroyUniformBuffer() {
+    if (uniformBuffer_) {
+        uniformBuffer_->Cleanup();
+        delete uniformBuffer_;
+        uniformBuffer_ = nullptr;
+        std::cout << "[RHI] Uniform buffer destroyed\n";
+    }
+}
+
+void APIRenderer::DestroyPipeline() {
+    if (pipeline_) {
+        pipeline_->Cleanup();
+        delete pipeline_;
+        pipeline_ = nullptr;
+        std::cout << "[RHI] Pipeline destroyed\n";
+    }
+}
+
+void APIRenderer::DestroyFramebuffers() {
+    if (framebuffer_) 
+    {
+        framebuffer_->Cleanup();
+        delete framebuffer_;
+        framebuffer_ = nullptr;
+        std::cout << "[RHI] Framebuffers destroyed\n";
+    }
+}
+
+void APIRenderer::DestroyRenderPass() {
+    if (renderPass_) {
+        renderPass_->Cleanup();
+        delete renderPass_;
+        renderPass_ = nullptr;
+        std::cout << "[RHI] Render pass destroyed\n";
+    }
+}
+
+void APIRenderer::DestroySwapchain() {
+    if (swapchain_) {
+        swapchain_->Cleanup();
+        delete swapchain_;
+        swapchain_ = nullptr;
+        std::cout << "[RHI] Swapchain destroyed\n";
+    }
+}
+
+void APIRenderer::DestroyDevice() {
+    if (device_) {
+        device_->Cleanup();
+        delete device_;
+        device_ = nullptr;
+        std::cout << "[RHI] Device destroyed\n";
+    }
+}
+
+void APIRenderer::DestroySurface() {
+    if (surface_) {
+        surface_->Cleanup();
+        delete surface_;
+        surface_ = nullptr;
+        std::cout << "[RHI] Surface destroyed\n";
+    }
+}
+
+void APIRenderer::DestroyInstance() {
+    if (instance_) {
+        instance_->Cleanup();
+        delete instance_;
+        instance_ = nullptr;
+        std::cout << "[RHI] Instance destroyed\n";
+    }
+}
+
 
 void APIRenderer::Shutdown() {
     if (commandBuffer_) { commandBuffer_->Cleanup();delete commandBuffer_;commandBuffer_ = nullptr; }

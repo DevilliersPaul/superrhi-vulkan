@@ -37,6 +37,19 @@ public:
     void CreateUniformBuffer();
     void DrawFrame();
 
+    void DestroyInstance();
+    void DestroySurface();
+    void DestroyDevice();
+    void DestroySwapchain();
+    void DestroyRenderPass();
+    void DestroyFramebuffers();
+    void DestroyPipeline();
+    void DestroyVertexBuffer();
+    void DestroyUniformBuffer();
+    void DestroyCommandPool();
+    void DestroyCommandBuffers();
+
+
     void Poll();
     bool ShouldClose() const;
 

@@ -44,6 +44,40 @@ void RHI_DrawFrame() {
 void RHI_CreateUniformBuffer() {
     g_renderer.CreateUniformBuffer();
 }
+void RHI_DestroyCommandBuffers() {
+    g_renderer.DestroyCommandBuffers();
+}
+void RHI_DestroyCommandPool() {
+    g_renderer.DestroyCommandPool();
+}
+void RHI_DestroyVertexBuffer() {
+    g_renderer.DestroyVertexBuffer();
+}
+void RHI_DestroyUniformBuffer() {
+    g_renderer.DestroyUniformBuffer();
+}
+void RHI_DestroyPipeline() {
+    g_renderer.DestroyPipeline();
+}
+void RHI_DestroyFramebuffers() {
+    g_renderer.DestroyFramebuffers();
+}
+void RHI_DestroyRenderPass() {
+    g_renderer.DestroyRenderPass();
+}
+void RHI_DestroySwapchain() {
+    g_renderer.DestroySwapchain();
+}
+void RHI_DestroyDevice() {
+    g_renderer.DestroyDevice();
+}
+void RHI_DestroySurface() {
+    g_renderer.DestroySurface();
+}
+void RHI_DestroyInstance() {
+    g_renderer.DestroyInstance();
+}
+
 
 void RHI_PollEvents() {
     g_renderer.Poll();

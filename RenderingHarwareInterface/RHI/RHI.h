@@ -23,6 +23,19 @@ void RHI_CreateCommandBuffers();
 void RHI_DrawFrame();
 void RHI_CreateUniformBuffer();
 
+void RHI_DestroyInstance();
+void RHI_DestroySurface();
+void RHI_DestroyDevice();
+void RHI_DestroySwapchain();
+void RHI_DestroyRenderPass();
+void RHI_DestroyFramebuffers();
+void RHI_DestroyPipeline();
+void RHI_DestroyVertexBuffer();
+void RHI_DestroyUniformBuffer();
+void RHI_DestroyCommandPool();
+void RHI_DestroyCommandBuffers();
+
+
 void RHI_PollEvents();
 bool RHI_ShouldClose();
 

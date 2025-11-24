@@ -68,7 +68,11 @@ int main() {
             { {-0.5f, -0.5f,  0.5f}, {0.0f, 1.0f, 1.0f} },
             { {-0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 1.0f} },
         };
-        RHI_CreateVertexBuffer(cubeVertices,static_cast<std::uint32_t>(std::size(cubeVertices)));
+        const std::uint32_t cubeVertexCount =
+            static_cast<std::uint32_t>(sizeof(cubeVertices) / sizeof(cubeVertices[0]));
+
+        RHI_CreateVertexBuffer(cubeVertices, cubeVertexCount);
+
         RHI_CreateUniformBuffer();
         RHI_CreateCommandPool();
         RHI_CreateCommandBuffers();

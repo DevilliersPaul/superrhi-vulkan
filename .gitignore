@@ -111,3 +111,8 @@ volk.h
 # VS Code config (optional)
 # ============================
 .vscode/
+.vs/
+*.ipch
+*.VC.db
+Browse.VC.db
+ipch/
